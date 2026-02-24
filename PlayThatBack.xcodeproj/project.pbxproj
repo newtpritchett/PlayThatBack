@@ -10,9 +10,22 @@
 		615376A92F4D7E72004D46E6 /* PlayThatBack.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PlayThatBack.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		615376BE2F4D83B3004D46E6 /* Exceptions for "PlayThatBack" folder in "PlayThatBack" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 615376A82F4D7E72004D46E6 /* PlayThatBack */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		615376AB2F4D7E72004D46E6 /* PlayThatBack */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				615376BE2F4D83B3004D46E6 /* Exceptions for "PlayThatBack" folder in "PlayThatBack" target */,
+			);
 			path = PlayThatBack;
 			sourceTree = "<group>";
 		};
@@ -253,6 +266,8 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PlayThatBack/Info.plist;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Play That Back continuously records audio so you can save the last 30 seconds at any moment.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -284,6 +299,8 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PlayThatBack/Info.plist;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Play That Back continuously records audio so you can save the last 30 seconds at any moment.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
