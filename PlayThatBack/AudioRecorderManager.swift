@@ -73,8 +73,15 @@ class AudioRecorderManager: NSObject, ObservableObject {
         }
     }
 
-    func saveLastThirtySeconds() {
+    func defaultSaveName() -> String {
+        "clip_\(dateStamp())"
+    }
+
+    func saveLastThirtySeconds(named fileName: String) {
         guard isRecording, !isSaving else { return }
+
+        let sanitized = fileName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let name = sanitized.isEmpty ? defaultSaveName() : sanitized
 
         DispatchQueue.main.async {
             self.isSaving = true
@@ -100,7 +107,7 @@ class AudioRecorderManager: NSObject, ObservableObject {
                 duration -= Double(removed.frameLength) / format.sampleRate
             }
 
-            self.performSave(buffers: buffers, format: format)
+            self.performSave(buffers: buffers, format: format, fileName: name)
         }
     }
 
@@ -171,7 +178,7 @@ class AudioRecorderManager: NSObject, ObservableObject {
 
     // MARK: - Private: Save Pipeline
 
-    private func performSave(buffers: [AVAudioPCMBuffer], format: AVAudioFormat) {
+    private func performSave(buffers: [AVAudioPCMBuffer], format: AVAudioFormat, fileName: String) {
         let tempURL = FileManager.default.temporaryDirectory
             .appendingPathComponent(UUID().uuidString + ".caf")
 
@@ -185,7 +192,7 @@ class AudioRecorderManager: NSObject, ObservableObject {
         }
 
         let outputURL = documentsDirectory
-            .appendingPathComponent("clip_\(dateStamp()).m4a")
+            .appendingPathComponent(fileName + ".m4a")
 
         exportToAAC(from: tempURL, to: outputURL) { [weak self] error in
             try? FileManager.default.removeItem(at: tempURL)

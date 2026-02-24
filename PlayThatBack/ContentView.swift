@@ -2,6 +2,8 @@ import SwiftUI
 
 struct ContentView: View {
     @StateObject private var recorder = AudioRecorderManager()
+    @State private var showingSaveAlert = false
+    @State private var pendingSaveName = ""
 
     var body: some View {
         NavigationStack {
@@ -14,6 +16,15 @@ struct ContentView: View {
             .navigationBarTitleDisplayMode(.inline)
         }
         .onAppear { recorder.startRecording() }
+        .alert("Name Your Clip", isPresented: $showingSaveAlert) {
+            TextField("Filename", text: $pendingSaveName)
+            Button("Save") {
+                recorder.saveLastThirtySeconds(named: pendingSaveName)
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text(".m4a will be added automatically")
+        }
     }
 
     // MARK: - Recording Panel
@@ -78,7 +89,10 @@ struct ContentView: View {
     }
 
     private var saveButton: some View {
-        Button(action: recorder.saveLastThirtySeconds) {
+        Button(action: {
+            pendingSaveName = recorder.defaultSaveName()
+            showingSaveAlert = true
+        }) {
             ZStack {
                 Circle()
                     .fill(saveButtonColor)
