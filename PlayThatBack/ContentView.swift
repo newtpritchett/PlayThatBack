@@ -1,9 +1,8 @@
 import SwiftUI
+import UIKit
 
 struct ContentView: View {
     @StateObject private var recorder = AudioRecorderManager()
-    @State private var showingSaveAlert = false
-    @State private var pendingSaveName = ""
 
     var body: some View {
         NavigationStack {
@@ -16,15 +15,6 @@ struct ContentView: View {
             .navigationBarTitleDisplayMode(.inline)
         }
         .onAppear { recorder.startRecording() }
-        .alert("Name Your Clip", isPresented: $showingSaveAlert) {
-            TextField("Filename", text: $pendingSaveName)
-            Button("Save") {
-                recorder.saveLastThirtySeconds(named: pendingSaveName)
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text(".m4a will be added automatically")
-        }
     }
 
     // MARK: - Recording Panel
@@ -89,10 +79,7 @@ struct ContentView: View {
     }
 
     private var saveButton: some View {
-        Button(action: {
-            pendingSaveName = recorder.defaultSaveName()
-            showingSaveAlert = true
-        }) {
+        Button(action: presentNamingAlert) {
             ZStack {
                 Circle()
                     .fill(saveButtonColor)
@@ -177,6 +164,33 @@ struct ContentView: View {
     }
 
     // MARK: - Helpers
+
+    private func presentNamingAlert() {
+        let defaultName = recorder.defaultSaveName()
+
+        let alert = UIAlertController(
+            title: "Name Your Clip",
+            message: ".m4a will be added automatically",
+            preferredStyle: .alert
+        )
+
+        alert.addTextField { textField in
+            textField.text = defaultName
+        }
+
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: "Save", style: .default) { _ in
+            let name = alert.textFields?.first?.text ?? defaultName
+            recorder.saveLastThirtySeconds(named: name)
+        })
+
+        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+              let root = scene.keyWindow?.rootViewController else { return }
+
+        root.present(alert, animated: true) {
+            alert.textFields?.first?.selectAll(nil)
+        }
+    }
 
     private func toggleRecording() {
         if recorder.isRecording {
